@@ -44,9 +44,13 @@ p.subtitle{text-align:center;color:var(--cream-dim);font-size:15px;max-width:520
 .circle-group{display:flex;gap:10px;}
 .lucky-circle{width:64px;height:64px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1.5px solid var(--gold);background:radial-gradient(circle at 35% 30%, rgba(201,162,39,.25), rgba(0,0,0,.2) 70%);box-shadow:0 0 18px rgba(201,162,39,.18), inset 0 0 12px rgba(201,162,39,.12);}
 .lucky-circle .num{font-family:'Cinzel Decorative',serif;font-weight:700;font-size:22px;color:var(--gold-light);}
+.section-label{width:100%;text-align:center;font-family:'Noto Serif Thai',serif;font-weight:700;font-size:15px;color:var(--gold-dim);margin:0 0 4px;}
+.squares-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;}
+.lucky-square{width:50px;height:50px;border-radius:8px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--gold);background:linear-gradient(180deg, rgba(201,162,39,.10), rgba(0,0,0,.2));box-shadow:0 0 14px rgba(201,162,39,.15), inset 0 0 10px rgba(201,162,39,.08);}
+.lucky-square .num{font-family:'Cinzel',serif;font-weight:700;font-size:19px;color:var(--gold-light);}
 .back-link{display:inline-block;margin-top:34px;color:var(--gold-dim);font-family:'Cinzel',serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid transparent;}
 .back-link:hover{color:var(--gold-light);border-color:var(--gold-dim);}
-@media (max-width:480px){.amulet{padding:26px 18px;}.lucky-circle{width:54px;height:54px;}.lucky-circle .num{font-size:18px;}}
+@media (max-width:480px){.amulet{padding:26px 18px;}.lucky-circle{width:54px;height:54px;}.lucky-circle .num{font-size:18px;}.lucky-square{width:42px;height:42px;}.lucky-square .num{font-size:16px;}}
 </style>
 </head>
 <body>
@@ -63,6 +67,30 @@ p.subtitle{text-align:center;color:var(--cream-dim);font-size:15px;max-width:520
       <div class="circle-group" id="grpDEF"></div>
       <div class="circle-group" id="grpGHI"></div>
     </div>
+
+    <div class="divider"><span>หลักพัน</span></div>
+    <div class="circles-wrap">
+      <div class="circle-group" id="grpJKLMNOP"></div>
+    </div>
+
+    <div class="divider"><span>หลักร้อย</span></div>
+    <div class="circles-wrap">
+      <div class="circle-group" id="grpQRSTUV"></div>
+    </div>
+
+    <div class="divider"><span>หลักสิบ</span></div>
+    <div class="circles-wrap">
+      <div class="circle-group" id="grpWXYZ"></div>
+    </div>
+
+    <div class="divider"><span>หลักหน่วย</span></div>
+    <div class="circles-wrap">
+      <div class="circle-group" id="grpJ1J5"></div>
+    </div>
+
+    <div class="divider"><span>กำลังวัน 6 ตัวรัฐบาล</span></div>
+    <div class="squares-row" id="rowA1A6"></div>
+    <div class="squares-row" id="rowB1B6" style="margin-top:10px;"></div>
   </div>
 
   <a href="index.html" class="back-link">← คำนวณใหม่อีกครั้ง</a>
@@ -81,6 +109,13 @@ p.subtitle{text-align:center;color:var(--cream-dim);font-size:15px;max-width:520
     return row;
   }
 
+  function digitalRoot(n){
+    while (n >= 10){
+      n = String(n).split('').reduce(function(a, b){ return a + parseInt(b, 10); }, 0);
+    }
+    return n;
+  }
+
   function calculateLuckyCode(dow, month, zodiacPos){
     var box1Seed = dow;
     var box8Seed = ((month - 1) % 7) + 1;
@@ -94,10 +129,46 @@ p.subtitle{text-align:center;color:var(--cream-dim);font-size:15px;max-width:520
     var D = rowMonth[0], posD = rowDay.indexOf(D) + 1, E = rowMonth[posD - 1], F = rowYear[posD - 1];
     var G = rowYear[0], posG = rowDay.indexOf(G) + 1, H = rowMonth[posG - 1], I = rowYear[posG - 1];
 
+    var J = digitalRoot(A + I);
+    var K = digitalRoot(A + E);
+    var L = digitalRoot(A + C);
+    var M = digitalRoot(B + D);
+    var N = E;
+    var O = C;
+    var P = G;
+    var Q = digitalRoot(G + I);
+    var R = digitalRoot(C + I);
+    var S = digitalRoot(B + E + H);
+    var T = digitalRoot(D + E + F);
+    var U = digitalRoot(C + E);
+    var V = E;
+    var W = A;
+    var X = B;
+    var Y = E;
+    var Z = I;
+    var J1 = digitalRoot(C + E);
+    var J2 = digitalRoot(B + E);
+    var J3 = E;
+    var J4 = B;
+    var J5 = D;
+
+    var circles = {
+      A:A, B:B, C:C, D:D, E:E, F:F, G:G, H:H, I:I,
+      J:J, K:K, L:L, M:M, N:N, O:O, P:P,
+      Q:Q, R:R, S:S, T:T, U:U, V:V,
+      W:W, X:X, Y:Y, Z:Z,
+      J1:J1, J2:J2, J3:J3, J4:J4, J5:J5
+    };
+
+    var squares = {
+      A1:I, A2:E, A3:G, A4:B, A5:E, A6:D,
+      B1:I, B2:E, B3:C, B4:D, B5:E, B6:B
+    };
+
     return {
       meta: { dayTh: DAY_TH[dow - 1], monthTh: MONTH_TH[month - 1], zodiacTh: ZODIAC_TH[zodiacPos - 1] },
       rowDay: rowDay, rowMonth: rowMonth, rowYear: rowYear,
-      circles: { A:A, B:B, C:C, D:D, E:E, F:F, G:G, H:H, I:I }
+      circles: circles, squares: squares
     };
   }
 
@@ -127,6 +198,23 @@ p.subtitle{text-align:center;color:var(--cream-dim);font-size:15px;max-width:520
     renderCircleGroup('grpABC', ['A','B','C']);
     renderCircleGroup('grpDEF', ['D','E','F']);
     renderCircleGroup('grpGHI', ['G','H','I']);
+    renderCircleGroup('grpJKLMNOP', ['J','K','L','M','N','O','P']);
+    renderCircleGroup('grpQRSTUV', ['Q','R','S','T','U','V']);
+    renderCircleGroup('grpWXYZ', ['W','X','Y','Z']);
+    renderCircleGroup('grpJ1J5', ['J1','J2','J3','J4','J5']);
+
+    function renderSquareRow(containerId, keys){
+      var el = document.getElementById(containerId);
+      el.innerHTML = "";
+      keys.forEach(function(key){
+        var s = document.createElement('div');
+        s.className = 'lucky-square';
+        s.innerHTML = '<span class="num">' + result.squares[key] + '</span>';
+        el.appendChild(s);
+      });
+    }
+    renderSquareRow('rowA1A6', ['A1','A2','A3','A4','A5','A6']);
+    renderSquareRow('rowB1B6', ['B1','B2','B3','B4','B5','B6']);
   }
 </script>
 </body>
